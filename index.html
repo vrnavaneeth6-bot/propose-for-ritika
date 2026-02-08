@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ritika ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #ffe6ef;
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        overflow: hidden;
+    }
+    h1 {
+        margin-top: 50px;
+        font-size: 3rem;
+        color: #e6005c;
+        animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+    .question {
+        font-size: 2rem;
+        margin: 40px 0;
+        color: #b3003b;
+    }
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    #yesBtn {
+        background: #ff4d88;
+        color: white;
+    }
+    #noBtn {
+        background: #ff1a66;
+        color: white;
+    }
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #ff69b4;
+        transform: rotate(45deg);
+        animation: float 6s infinite;
+        opacity: 0.7;
+    }
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #ff69b4;
+        border-radius: 50%;
+    }
+    .heart::before {
+        top: -10px;
+        left: 0;
+    }
+    .heart::after {
+        left: -10px;
+        top: 0;
+    }
+    @keyframes float {
+        0% { transform: translateY(0) rotate(45deg); opacity: 0.7; }
+        100% { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+    }
+</style>
+
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="your_music_file.mp3" type="audio/mp3">
+  🎵 Your browser does not support audio.
+</audio>
+
+<h1>I ❤️ YOU RITIKA!</h1>
+
+<div id="content">
+    <div class="question">Do you love me?</div>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/[email protected]/dist/confetti.browser.min.js"></script>
+
+<script>
+    for (let i = 0; i < 30; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+        document.body.appendChild(heart);
+    }
+
+    const yesBtn = document.getElementById("yesBtn");
+    let noBtn = document.getElementById("noBtn");
+    const content = document.getElementById("content");
+    let noClicks = 0;
+
+    yesBtn.onclick = () => {
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+        content.innerHTML = "<h1>I love you more, my cutie pie! 💕</h1>";
+    };
+
+    noBtn.onmouseover = () => {
+        if (noClicks >= 1) {
+            const x = Math.random() * (window.innerWidth - noBtn.clientWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.clientHeight);
+            noBtn.style.position = "absolute";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+    };
+
+    noBtn.onclick = () => {
+        noClicks++;
+        if (noClicks === 1) {
+            content.innerHTML = `
+                <div class="question">That's not an option 😛</div>
+                <div class="question">Do you love me?</div>
+                <button id="yesBtn2">Yes</button>
+                <button id="noBtn2">No</button>
+            `;
+            const yesBtn2 = document.getElementById("yesBtn2");
+            noBtn = document.getElementById("noBtn2");
+
+            yesBtn2.onclick = () => {
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                content.innerHTML = "<h1>I love you more, my cutie pie! 💕</h1>";
+            };
+
+            noBtn.onmouseover = () => {
+                const x = Math.random() * (window.innerWidth - noBtn.clientWidth);
+                const y = Math.random() * (window.innerHeight - noBtn.clientHeight);
+                noBtn.style.position = "absolute";
+                noBtn.style.left = x + "px";
+                noBtn.style.top = y + "px";
+            };
+        }
+    };
+</script>
+
+</body>
+</html>
